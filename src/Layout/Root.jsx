@@ -1,11 +1,16 @@
 import React from 'react';
 import { Outlet } from 'react-router';
+import Dashboard from './Navber';
+import Topbar from './Topbar';
 
 const Root = () => {
     return (
-        <div>
-            <h1>this is root</h1>
-            <Outlet></Outlet>
+        <div className="app-root">
+            <Dashboard />
+            <main className="content-with-sidebar p-0">
+                <Topbar />
+                <Outlet />
+            </main>
         </div>
     );
 };

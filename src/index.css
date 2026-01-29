@@ -1,2 +1,221 @@
 @import "tailwindcss";
 @plugin "daisyui";
+
+/* ================================
+   COLOR TEXT HELPERS
+================================ */
+.bgcp {
+  color: #111b3c;
+}
+
+.bgcs {
+  color: #0f1836;
+}
+
+.bgct {
+  color: #17233f;
+}
+
+/* ================================
+   GLOBAL BACKGROUND GRADIENTS
+================================ */
+.bglg {
+  --bg-gradient-main: linear-gradient(
+    135deg,
+    #020618,
+    #162456,
+    #0f172b
+  );
+}
+
+.bglgc {
+  --bg-gradient-main: linear-gradient(
+    135deg,
+    #2b7fff,
+    #00b8db
+  );
+}
+
+.bglgl {
+  --bg-gradient-main: linear-gradient(
+    135deg,
+    #00ff88,
+    #00d4ff
+  );
+}
+
+/* ================================
+   GLOBAL BUTTON VARIABLES
+================================ */
+:root {
+  /* Button background */
+  --btn-bg-gradient: linear-gradient(
+    180deg,
+    #152252,
+    #111b3c
+  );
+
+  /* Border gradient */
+  --btn-border-gradient: linear-gradient(
+    180deg,
+    #0088ff,
+    #77c0ff
+  );
+
+  /* Border radial glow */
+  --btn-border-radial: radial-gradient(
+    90% 10% at 50% 0%,
+    rgba(255, 255, 255, 0.9),
+    rgba(255, 255, 255, 0)
+  );
+
+  /* Shadows & blur */
+  --btn-shadow-main:
+    0 10px 30px rgba(0, 136, 255, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+
+  --btn-blur: blur(12px);
+
+  /* Size */
+  --btn-radius: 14px;
+  --btn-padding-y: 10px;
+  --btn-padding-x: 16px;
+}
+
+/* ================================
+   REUSABLE DASHBOARD BUTTON
+================================ */
+.gradient-dashboard-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: var(--btn-padding-y) var(--btn-padding-x);
+  border-radius: var(--btn-radius);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  background: var(--btn-bg-gradient);
+  box-shadow: var(--btn-shadow-main);
+  backdrop-filter: var(--btn-blur);
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  cursor: pointer;
+  -webkit-border-radius: var(--btn-radius);
+  -moz-border-radius: var(--btn-radius);
+  -ms-border-radius: var(--btn-radius);
+  -o-border-radius: var(--btn-radius);
+}
+
+/* Gradient border */
+.gradient-dashboard-btn::before {
+  content: "hd";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+
+  background: var(--btn-border-gradient);
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  pointer-events: none;
+}
+
+/* Radial glow overlay */
+.gradient-dashboard-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+
+  background: var(--btn-border-radial);
+  pointer-events: none;
+}
+
+/* ================================
+   BUTTON ICON (IMAGE)
+================================ */
+.dashboard-btn-icon {
+  width: 18px;
+  height: 18px;
+
+  /* ✅ LIVE SAFE PATH (Vite / CRA) */
+  background-image: url("/image/bbg.png");
+
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* ================================
+   SIDEBAR + ACTIVE BUTTON STYLES
+================================ */
+.sidebar-fixed {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 260px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--bg-gradient-main, linear-gradient(180deg,#071129,#0f172b));
+  z-index: 40;
+}
+
+.content-with-sidebar {
+  margin-left: 260px;
+}
+
+/* Topbar styles */
+.topbar {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar-title {
+  font-size: 18px;
+}
+
+.notification-btn {
+  background: transparent;
+  border: 0;
+}
+
+.notification-dot {
+  transform: translate(30%, -30%);
+}
+
+.profile-avatar {
+  border: 2px solid rgba(255,255,255,0.06);
+}
+
+.gradient-dashboard-btn.active {
+  background: linear-gradient(90deg, #00ff88 0%, #00d4ff 100%);
+  color: #021028;
+  box-shadow: 0 12px 30px rgba(0, 212, 255, 0.12), inset 0 1px 0 rgba(255,255,255,0.18);
+  transform: translateX(0);
+}
+
+.gradient-dashboard-btn.active::before {
+  /* hide border gradient so active shows solid gradient */
+  display: none;
+}
+
+.gradient-dashboard-btn.active::after {
+  opacity: 0.25;
+}
+
+.sidebar-top img {
+  width: 36px;
+  height: 36px;
+  object-fit: cover;
+}
