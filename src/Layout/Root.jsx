@@ -1,14 +1,16 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Outlet } from 'react-router';
-import Dashboard from './Navber';
+import Navber from './Navber';
 import Topbar from './Topbar';
 
 const Root = () => {
+    const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
     return (
         <div className="app-root">
-            <Dashboard />
-            <main className="content-with-sidebar p-0">
-                <Topbar />
+            <Navber isOpen={isSidebarOpen} setIsOpen={setIsSidebarOpen} />
+            <main className="lg:ml-64 p-0">
+                <Topbar toggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)} />
                 <Outlet />
             </main>
         </div>
