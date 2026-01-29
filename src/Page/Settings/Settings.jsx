@@ -11,8 +11,8 @@ const Settings = () => {
     }
   }, [location.pathname, navigate]);
   return (
-    <div>
-      <nav className="flex gap-8 items-end">
+    <div className="h-screen bg-linear-to-br from-[#020618] via-[#162456] to-[#0f172b]">
+      <nav className="flex gap-8 items-end p-4">
         <NavLink
           to="profile"
           className={({ isActive }) =>

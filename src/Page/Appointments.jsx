@@ -1,5 +1,13 @@
 import React, { useState } from "react";
 import { SlCalender } from "react-icons/sl";
+import { LuNotebookText } from "react-icons/lu";
+import { IoMdCheckmarkCircleOutline } from "react-icons/io";
+import { TbAlertCircle } from "react-icons/tb";
+import { MdOutlineContentCopy } from "react-icons/md";
+
+
+
+
 
 const rows = [
   { name: 'Jane.D', phone: '01960685765', mail: 'admin@gmail.com', device: 'Apple/Iphone 13pro', repair: 'Screen', date: '02/06/2026', slot: 1, start: '09:00' },
@@ -25,21 +33,25 @@ const Appointments = () => {
   };
 
   return (
-    <div className="p-6">
+    <div className="p-6 h-screen bg-linear-to-br from-[#020618] via-[#162456] to-[#0f172b]">
       {/* Top summary cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
         <div className="p-4 rounded-lg bg-[#0b1724]">
-          <div className="text-sm text-white/60">Total Booked</div>
+          <div className="flex gap-2 items-center text-sm text-white/60"><span><LuNotebookText className="text-[#51A2FF] text-xl" />
+
+</span> Total Booked</div>
           <div className="text-2xl font-semibold text-white mt-2">34</div>
           <div className="text-sm text-emerald-400 mt-1">+8 this week</div>
         </div>
         <div className="p-4 rounded-lg bg-[#0b1724]">
-          <div className="text-sm text-white/60">AI Booked</div>
+          <div className="flex gap-2 items-center text-sm text-white/60"> <span><IoMdCheckmarkCircleOutline className="text-[#05DF72] text-xl" />
+</span>AI Booked</div>
           <div className="text-2xl font-semibold text-white mt-2">28</div>
           <div className="text-sm text-white/60 mt-1">82% of total</div>
         </div>
         <div className="p-4 rounded-lg bg-[#0b1724]">
-          <div className="text-sm text-white/60">Pending</div>
+          <div className="flex gap-2 items-center text-sm text-white/60"> <span><TbAlertCircle className="text-[#FDC700 ] text-xl"    />
+</span>Pending</div>
           <div className="text-2xl font-semibold text-white mt-2">3</div>
           <div className="text-sm text-white/60 mt-1">Awaiting confirmation</div>
         </div>
@@ -51,7 +63,8 @@ const Appointments = () => {
         <div className="flex items-center gap-4">
           <div className="flex-1 bg-[#071226] rounded-lg p-3 flex items-center justify-between border border-[rgba(255,255,255,0.04)]">
             <div className="text-sm text-white/60 truncate">{bookingLink}</div>
-            <button onClick={copyLink} className="ml-4 flex items-center gap-2 py-2 px-4 rounded-md border border-[rgba(255,255,255,0.06)] gradient-dashboard-btn shadow- text-white">
+            <button onClick={copyLink} className="ml-4 flex items-center gap-2 py-2 px-4 rounded-md border border-[rgba(255,255,255,0.06)] gradient-dashboard-btn shadow- text-white"> <span><MdOutlineContentCopy />
+</span>
               {linkCopied ? 'Copied' : 'Copy Link'}
             </button>
           </div>

@@ -26,8 +26,8 @@ const Profile = () => {
         <div className=" items-start gap-6">
           {/* profile image and edit 1st part*/}
           <div>
-            <h1>Profile Image</h1>
-            <div className="relative z-10 flex-shrink-0">
+            <h1 className="mb-1">Profile Image</h1>
+            <div className=" relative z-10 flex-shrink-0">
               <img
                 src={user.avatar}
                 alt="avatar"
@@ -52,21 +52,23 @@ const Profile = () => {
           ) : (
             <div className="mt-4">
               <div className="flex-1 ">
-                <div className="grid grid-cols-1 gap-4">
+                <div className="grid grid-cols-1 gap-4 ">
                   <div className="flex items-center gap-4">
                     <div className="text-sm text-white/60 w-40">Full Name:</div>
                     <div className="text-white">{user.name}</div>
-                  </div>
+                  </div> <hr  className="w-7/12 text-[#192D71]"/>
 
                   <div className="flex items-center gap-4">
                     <div className="text-sm text-white/60 w-40">Email:</div>
                     <div className="text-white">{user.email}</div>
-                  </div>
+                  </div> <hr  className="w-7/12 text-[#192D71]"/>
+
 
                   <div className="flex items-center gap-4">
                     <div className="text-sm text-white/60 w-40">Store Name:</div>
                     <div className="text-white">{user.store}</div>
-                  </div>
+                  </div> <hr  className="w-7/12 text-[#192D71]"/>
+
 
                   <div className="flex items-start gap-4">
                     <div className="text-sm text-white/60 w-40">

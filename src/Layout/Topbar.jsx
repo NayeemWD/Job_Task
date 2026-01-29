@@ -26,7 +26,7 @@ const Topbar = () => {
         <button className="notification-btn relative p-2 rounded-md">
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            className="h-6 w-6 text-white"
+            className="h-8 w-8 text-white"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -41,7 +41,7 @@ const Topbar = () => {
         </button>
 
         <div className="profile flex items-center gap-2">
-          <img src={img1} className="profile-avatar w-9 h-9 rounded-full object-cover" />
+          <img src={img1} className="profile-avatar w-20 h-20 rounded-full object-cover" />
         </div>
       </div>
     </header>

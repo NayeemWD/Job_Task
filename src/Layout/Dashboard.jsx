@@ -6,7 +6,6 @@ import { SlCalender } from "react-icons/sl";
 import { CiCircleRemove } from "react-icons/ci";
 import { IoMdTime } from "react-icons/io";
 
-
 import {
   AreaChart,
   Area,
@@ -26,15 +25,10 @@ const data = [
   { day: "Sun", calls: 60 },
 ];
 
-
-
-
 const Dashboard = () => {
   return (
     <div className="min-h-screen bg-linear-to-br from-[#020618] via-[#162456] to-[#0f172b]">
       <div className="p-6">
-
-
         {/* 3 columns x 2 rows grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           <div className="bg-[#1e293b] rounded-lg p-4 shadow-lg flex justify-between items-center ">
@@ -141,35 +135,42 @@ const Dashboard = () => {
         </div>
       </div>
 
-
       <div>
-         <div className="card bg-base-100 ml-6 p-5">
-      <h2 className="text-lg font-semibold mb-4">
-        Call Trends - This Week
-      </h2>
+        <div className="card bg-base-100 ml-6 p-5">
+          <div className="flex justify-between">
+            <h2 className="text-lg font-semibold mb-4">
+              Call Trends - This Week
+              <p className="text-sm text-[#90A1B9]">Total: 472 calls</p>
+            </h2>
+            <select className="select select-bordered rounded-md w-28">
+              <option>This Week</option>
+            </select>
+          </div>
 
-      <ResponsiveContainer width="100%" height={250}>
-        <AreaChart data={data}>
-          <defs className="">
-            <linearGradient id="colorCalls" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#3b82f6" stopOpacity={0.8} />
-              <stop offset="100%" stopColor="#3b82f6" stopOpacity={0.1} />
-            </linearGradient>
-          </defs>
+          <ResponsiveContainer width="100%" height={250}>
+            <AreaChart data={data}>
+              <defs className="">
+                <linearGradient id="colorCalls" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="20%" stopColor="#3b82f6" stopOpacity={0.8} />
+                  <stop offset="100%" stopColor="#3b82f6" stopOpacity={0.1} />
+                </linearGradient>
+              </defs>
 
-          <XAxis dataKey="day" />
-          <YAxis />
-          <Tooltip />
-          <Area
-            type="monotone"
-            dataKey="calls"
-            stroke="#3b82f6"
-            fill="url(#colorCalls)"
-          />
-        </AreaChart>
-      </ResponsiveContainer>
-    </div>
-
+              <XAxis dataKey="day" />
+              <YAxis />
+              <Tooltip
+                contentStyle={{ backgroundColor: "#1e293b" }}
+                labelStyle={{ color: "#94a3b8" }}
+              />
+              <Area
+                type="monotone"
+                dataKey="calls"
+                stroke="#3b82f6"
+                fill="url(#colorCalls)"
+              />
+            </AreaChart>
+          </ResponsiveContainer>
+        </div>
       </div>
 
       {/* Recent Activity & Top Repair Requests */}
@@ -178,15 +179,36 @@ const Dashboard = () => {
           {/* Recent Activity */}
           <div className="card bg-[#0b1724] rounded-lg p-5">
             <div className="card-body p-0">
-              <h3 className="text-lg font-semibold text-white mb-4">Recent Activity</h3>
+              <h3 className="text-lg font-semibold text-white mb-4">
+                Recent Activity
+              </h3>
               <div className="space-y-3">
                 {[
-                  { text: 'All booked appointment for iPhone 13 screen repair', time: '2 min ago', color: 'bg-emerald-400' },
-                  { text: 'Warm transfer to technician - Software issue', time: '5 min ago', color: 'bg-amber-400' },
-                  { text: 'Quote provided for iPad battery replacement', time: '8 min ago', color: 'bg-emerald-400' },
-                  { text: 'Call dropped after 12 seconds', time: '15 min ago', color: 'bg-rose-400' },
+                  {
+                    text: "All booked appointment for iPhone 13 screen repair",
+                    time: "2 min ago",
+                    color: "bg-emerald-400",
+                  },
+                  {
+                    text: "Warm transfer to technician - Software issue",
+                    time: "5 min ago",
+                    color: "bg-amber-400",
+                  },
+                  {
+                    text: "Quote provided for iPad battery replacement",
+                    time: "8 min ago",
+                    color: "bg-emerald-400",
+                  },
+                  {
+                    text: "Call dropped after 12 seconds",
+                    time: "15 min ago",
+                    color: "bg-rose-400",
+                  },
                 ].map((a, i) => (
-                  <div key={i} className="flex items-center gap-3 bg-[rgba(255,255,255,0.02)] p-3 rounded-md">
+                  <div
+                    key={i}
+                    className="flex items-center gap-3 bg-[rgba(255,255,255,0.02)] p-3 rounded-md"
+                  >
                     <span className={`w-3 h-3 rounded-full ${a.color}`} />
                     <div className="flex-1">
                       <div className="text-sm text-white/90">{a.text}</div>
@@ -201,13 +223,15 @@ const Dashboard = () => {
           {/* Top Repair Requests */}
           <div className="card bg-[#0b1724] rounded-lg p-5">
             <div className="card-body p-0">
-              <h3 className="text-lg font-semibold text-white mb-4">Top Repair Requests</h3>
+              <h3 className="text-lg font-semibold text-white mb-4">
+                Top Repair Requests
+              </h3>
               <div className="space-y-4">
                 {[
-                  { label: 'Screen Repair', requests: 156 },
-                  { label: 'Battery Replacement', requests: 89 },
-                  { label: 'Back Glass Repair', requests: 67 },
-                  { label: 'Software Issues', requests: 45 },
+                  { label: "Screen Repair", requests: 156 },
+                  { label: "Battery Replacement", requests: 89 },
+                  { label: "Back Glass Repair", requests: 67 },
+                  { label: "Software Issues", requests: 45 },
                 ].map((r, idx, arr) => {
                   const max = Math.max(...arr.map((x) => x.requests));
                   const pct = Math.round((r.requests / max) * 100);
@@ -215,10 +239,15 @@ const Dashboard = () => {
                     <div key={idx}>
                       <div className="flex items-center justify-between text-sm text-white/80 mb-2">
                         <div>{r.label}</div>
-                        <div className="text-xs text-white/40">{r.requests} requests</div>
+                        <div className="text-xs text-white/40">
+                          {r.requests} requests
+                        </div>
                       </div>
                       <div className="w-full bg-[rgba(255,255,255,0.04)] rounded-full h-2">
-                        <div className="bg-gradient-to-r from-[#2B7FFF] to-[#00B8DB] h-2 rounded-full" style={{ width: `${pct}%` }} />
+                        <div
+                          className="bg-gradient-to-r from-[#2B7FFF] to-[#00B8DB] h-2 rounded-full"
+                          style={{ width: `${pct}%` }}
+                        />
                       </div>
                     </div>
                   );
@@ -228,7 +257,6 @@ const Dashboard = () => {
           </div>
         </div>
       </div>
-
     </div>
   );
 };
