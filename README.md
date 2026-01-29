@@ -4,7 +4,7 @@ This is a modern and responsive dashboard application built with React, Vite, an
 
 ## Live Demo
 
-Check out the live demo of the application [here](https://zingy-eclair-53266a.netlify.app/).
+Check out the live demo of the application [here](https://call-handle.netlify.app/).
 
 ## Features
 
