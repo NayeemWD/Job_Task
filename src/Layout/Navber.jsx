@@ -37,7 +37,7 @@ const Navber = ({ isOpen, setIsOpen }) => {
                 className={({ isActive }) =>
                   `flex items-center gap-4 p-4 rounded-lg text-base font-semibold transition-colors duration-200 ${
                     isActive
-                      ? "gradient-dashboard-btn w-full"
+                      ? "gradient-dashboard-btn w-full "
                       : "text-gray-400 hover:bg-white/10 hover:text-white"
                   }`
                 }

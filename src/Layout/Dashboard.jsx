@@ -28,7 +28,7 @@ const data = [
 const Dashboard = () => {
   return (
     <>
-    <div className=" bg-linear-to-br from-[#020618] via-[#162456] to-[#0f172b] h-screen">
+    <div className=" bg-linear-to-br from-[#020618] via-[#162456] to-[#0f172b] ">
             <div className="p-4 md:p-6 " >
         {/* 3 columns x 2 rows grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

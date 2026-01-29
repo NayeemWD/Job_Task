@@ -33,7 +33,7 @@ const Appointments = () => {
   };
 
   return (
-    <div className="p-6 h-screen bg-linear-to-br from-[#020618] via-[#162456] to-[#0f172b]">
+    <div className="p-6  bg-linear-to-br from-[#020618] via-[#162456] to-[#0f172b]">
       {/* Top summary cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
         <div className="p-4 rounded-lg bg-[#0b1724]">

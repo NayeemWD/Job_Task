@@ -78,7 +78,7 @@ const badgeColor = (status) => {
 
 const CallLogs = () => {
   return (
-    <div className="h-screen min-h-[80vh] p-6 bg-linear-to-br from-[#020618] via-[#162456] to-[#0f172b]">
+    <div className=" min-h-[80vh] p-6 bg-linear-to-br from-[#020618] via-[#162456] to-[#0f172b]">
       <div className="flex items-center justify-between gap-4 mb-4 ">
         <input
           className="input input-bordered w-1/2"
