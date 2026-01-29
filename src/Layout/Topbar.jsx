@@ -1,6 +1,8 @@
 import React from "react";
 import { useLocation } from "react-router";
 
+import img1 from "../../public/image/Profile.png";
+
 const titleMap = {
   "/": "Dashboard Overview",
   "/calllogs": "Call Logs",
@@ -39,7 +41,7 @@ const Topbar = () => {
         </button>
 
         <div className="profile flex items-center gap-2">
-          <img src="../../public/image/Profile.png" className="profile-avatar w-9 h-9 rounded-full object-cover" />
+          <img src={img1} className="profile-avatar w-9 h-9 rounded-full object-cover" />
         </div>
       </div>
     </header>

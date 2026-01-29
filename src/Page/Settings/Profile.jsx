@@ -1,6 +1,8 @@
 import { useState } from "react";
 import EditPorile from "./EditPorile";
 import { FaEdit } from "react-icons/fa";
+import img1 from "../../../public/image/Profile.png";
+
 
 
 const Profile = () => {
@@ -10,7 +12,7 @@ const Profile = () => {
     email: "jane@gmail.com",
     store: "Ubreakfix Store",
     address: "123 Main Street, New York, NY 10001",
-    avatar: "../../../public/image/Profile.png",
+    avatar: img1,
   };
 
   const handleSave = () => {
